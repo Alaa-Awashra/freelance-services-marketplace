@@ -1,0 +1,5300 @@
+/* css/style.css
+  Alaa Awashra 123009
+*/
+
+/* ============================================================================
+   RESET & BASE STYLES
+   ============================================================================ */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f6f8;
+  color: #212529;
+  line-height: 1.4;
+}
+
+/* ============================================================================
+   COLOR PALETTE (Static values)
+   ============================================================================ */
+
+/* ============================================================================
+   GLOBAL PAGE LAYOUT (Header + Nav + Content + Footer)
+   Source: CSS Styling Requirements document (Appendix A: Page Structure). Related pages: all.
+   Notes: sidebar is 15%, main content is 85% per spec.
+   ============================================================================ */
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-body {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+/* Main content area */
+.main-content {
+  width: 85%;
+  padding: 20px;
+  overflow-x: hidden;
+}
+
+/* Common page wrapper (centers auth cards, forms, etc.) */
+.page {
+  min-height: calc(100vh - 90px);
+  display: flex; flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+}
+
+/* ============================================================================
+   HEADER COMPONENT
+   Source: CSS Styling Requirements document (Header styling). Related pages: all pages with header.
+   Covers: logo, search box, role-based profile card, and cart icon badge.
+   ============================================================================ */
+.header {
+  height: 90px;
+  background: #ffffff;
+  border-bottom: 1px solid #DEE2E6;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  gap: 20px;
+}
+
+.header .logo {
+  font-size: 20px;
+  font-weight: 700;
+  color: #212529;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.header .search {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header .search input[type="text"] {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #DEE2E6;
+  border-radius: 8px;
+  background: #fff;
+  outline: none;
+}
+
+.header .search input[type="text"]:focus {
+  border-color: #007BFF;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
+}
+
+/* Header actions (profile card + cart icon) */
+.header .header-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Profile card in header */
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  border: 1px solid #DEE2E6;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  text-decoration: none;
+  color: #212529;
+}
+/* Role styling for profile card */
+.profile-card.client {
+  border-color: #007BFF;
+  background: #E7F3FF;
+}
+
+.profile-card.freelancer {
+  border-color: #28A745;
+  background: #D4EDDA;
+}
+
+.profile-card img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile-card .name {
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+.profile-card .role {
+  font-size: 12px;
+  color: #6C757D;
+  margin-top: 2px;
+}
+
+/* Cart icon + badge */
+/* Cart icon link wrapper */
+.cart-icon {
+  position: relative;         /* required for badge positioning */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;                /* spec */
+  height: 30px;               /* spec */
+  text-decoration: none;
+}
+
+/* The cart image itself (30×30) */
+.cart-icon img {
+  width: 30px;                /* spec */
+  height: 30px;               /* spec */
+  display: block;
+  object-fit: contain;
+}
+
+/* Badge: red circle with white text, top-right */
+.cart-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+
+  min-width: 18px;            /* spec */
+  height: 18px;               /* spec */
+  padding: 0 5px;
+
+  border-radius: 50%;
+  background: #DC3545;        /* spec */
+  color: #FFFFFF;             /* spec */
+
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.cart-icon:hover {
+  border-color: #007BFF;
+  background: #F8F9FA;
+}
+
+/* ============================================================================
+   NAVIGATION SIDEBAR
+   Source: CSS Styling Requirements document (Navigation styling). Related pages: all pages with sidebar.
+   Covers: active link, hover, and role-based accent.
+   ============================================================================ */
+.navigation {
+  width: 15%;
+  min-width: 200px;
+  background: #ffffff;
+  border-right: 1px solid #DEE2E6;
+  padding: 16px 12px;
+}
+
+.navigation .nav-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #6C757D;
+  margin: 8px 10px 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.navigation ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.navigation li {
+  margin: 6px 0;
+}
+
+.nav-link {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: #212529;
+  font-weight: 600;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+  border: 1px solid transparent;
+}
+
+.nav-link:hover {
+  background: #F8F9FA;
+  border-color: #DEE2E6;
+}
+
+.nav-link-active,
+.nav-link.active {
+  background: #E7F3FF;
+  border-color: rgba(0, 123, 255, 0.35);
+  color: #007BFF;
+}
+
+/* Role variants (optional) */
+.nav-link-client.nav-link-active {
+  border-color: rgba(0, 123, 255, 0.35);
+}
+
+.nav-link-freelancer.nav-link-active {
+  border-color: rgba(111, 66, 193, 0.35);
+  background: #E2D9F3;
+  color: #6F42C1;
+}
+
+/* ============================================================================
+   TYPOGRAPHY (headings + utility)
+   ============================================================================ */
+.heading-primary {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 0 18px;
+}
+
+.heading-secondary {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0 0 14px;
+}
+
+.heading-tertiary {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+
+.text-center { text-align: center; }
+.text-left   { text-align: left; }
+.text-right  { text-align: right; }
+
+.text-bold   { font-weight: 700; }
+.text-muted  { color: #6C757D; }
+.text-success{ color: #28A745; }
+.text-warning{ color: #FFC107; }
+.text-error  { color: #DC3545; }
+
+.hidden { display: none !important; }
+.visible { display: block !important; }
+
+/* ============================================================================
+   CARD CONTAINERS
+   ============================================================================ */
+.card {
+  background: #fff;
+  border: 1px solid #DEE2E6;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  padding: 18px;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.card-body {
+  margin-top: 8px;
+}
+
+.card-footer {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #DEE2E6;
+}
+
+/* Used across dashboards and “My Services” metrics */
+.statistics-card,
+.stat-card {
+  background: #fff;
+  border: 1px solid #DEE2E6;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  padding: 18px;
+  text-align: center;
+}
+
+.stats-container,
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+  margin: 16px 0;
+}
+
+.stat-value {
+  font-size: 32px;
+  font-weight: 800;
+  margin: 0 0 6px;
+}
+
+.stat-label {
+  font-size: 14px;
+  color: #6C757D;
+  font-weight: 700;
+}
+
+.stat-sub {
+  font-size: 12px;
+  color: #ADB5BD;
+  margin-top: 6px;
+}
+
+/* ============================================================================
+   BUTTON CLASSES (Appendix A.3)
+   ============================================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  transition: background 0.2s, border-color 0.2s, transform 0.05s;
+  user-select: none;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: #007BFF;
+  border-color: #007BFF;
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #0056B3;
+  border-color: #0056B3;
+}
+
+.btn-secondary {
+  background: #6C757D;
+  border-color: #DEE2E6;
+  color: #fff;
+}
+
+.btn-secondary:hover {
+  background: #363c40;
+}
+
+.btn-success {
+  background: #28A745;
+  border-color: #28A745;
+  color: #fff;
+}
+
+.btn-success:hover {
+  background: #218838;
+  border-color: #218838;
+}
+
+.btn-danger {
+  background: #DC3545;
+  border-color: #DC3545;
+  color: #fff;
+}
+
+.btn-danger:hover {
+  background: #C82333;
+  border-color: #C82333;
+}
+
+.btn-disabled,
+.btn:disabled {
+  background: #E9ECEF;
+  border-color: #DEE2E6;
+  color: #6C757D;
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+.btn-sm {
+  padding: 8px 10px;
+  font-size: 13px;
+  border-radius: 8px;
+}
+/* ============================================================================
+   FORM STANDARDS (Appendix A.4)
+   ============================================================================ */
+.form-container {
+  width: min(860px, 100%);
+}
+
+.form-section {
+  margin-bottom: 18px;
+  padding: 14px;
+  border: 1px solid #DEE2E6;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.form-section-title {
+  font-weight: 800;
+  margin: 0 0 10px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 10px 0;
+}
+
+.form-label {
+  font-weight: 700;
+  color: #212529;
+}
+
+.form-input,
+.form-select,
+textarea.form-input {
+  padding: 10px 12px;
+  border: 1px solid #DEE2E6;
+  border-radius: 8px;
+  outline: none;
+  background: #fff;
+  font-size: 14px;
+}
+
+.form-input:focus,
+.form-select:focus,
+textarea.form-input:focus {
+  border-color: #007BFF;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
+}
+
+/* Mark required fields (auto) */
+label:has(+ input[required])::after,
+label:has(+ select[required])::after,
+label:has(+ textarea[required])::after {
+  content: " *";
+  color: #DC3545;
+  font-weight: 800;
+}
+
+/* Fallback: if you prefer explicit markup, add class="label-required" on required labels. */
+.label-required::after {
+  content: " *";
+  color: #DC3545;
+  font-weight: bold;
+}
+
+.form-error {
+  color: #DC3545;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+/* Checkbox / Radio lines */
+.form-checkbox,
+.form-radio {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.form-checkbox input,
+.form-radio input {
+  width: 16px;
+  height: 16px;
+}
+/* ============================================================================
+   MESSAGE CLASSES (Appendix A.5)
+   ============================================================================ */
+.message-success {
+  background: #D4EDDA; !important
+  border: 1px solid rgba(40, 167, 69, 0.35); !important
+  color: #155724; !important
+  padding: 12px 12px;
+  border-radius: 10px;
+  margin: 12px 0;
+  grid-column: 1 / -1;
+  font-weight: 700;
+}
+
+.message-error {
+  background: #F8D7DA;
+  border: 1px solid rgba(220, 53, 69, 0.35); !important
+  color: #721c24; !important
+  padding: 12px 14px;
+  border-radius: 10px;
+  margin: 12px 0;
+  grid-column: 1 / -1;
+  font-weight: 700;
+}
+
+.message-warning {
+  background: #FFF3CD; !important
+  border: 1px solid rgba(255, 193, 7, 0.35); !important
+  color: #856404; !important
+  padding: 12px 12px;
+  border-radius: 10px;
+  margin: 12px 0;
+  grid-column: 1 / -1;
+  font-weight: 700;
+}
+
+.message-info {
+  background: #D1ECF1; !important
+  border: 1px solid rgba(0, 123, 255, 0.25); !important
+  color: #0c5460; !important
+  padding: 12px 14px;
+  border-radius: 10px;
+  margin: 12px 0;
+  grid-column: 1 / -1;
+  font-weight: 700;
+}
+
+/* ============================================================================
+   BADGES + STATUS (Appendix A.6)
+   ============================================================================ */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.badge-status { background: #E9ECEF; color: #212529; }
+
+.badge-featured {
+  background: #fff8dc;
+  border-color: rgba(255, 215, 0, 0.5);
+  color: #8a6d00;
+}
+
+.badge-new { background: rgba(0, 123, 255, 0.12); color: #007BFF; }
+.badge-sale { background: rgba(220, 53, 69, 0.12); color: #DC3545; }
+.badge-top-rated { background: rgba(40, 167, 69, 0.12); color: #28A745; }
+
+.status-pending {
+  background: #FFC107;
+  color: #212529;
+}
+
+.status-in-progress {
+  background: #007BFF;
+  color: #fff;
+}
+
+.status-completed {
+  background: #6F42C1;
+  color: #fff;
+}
+
+/* Delivered badge (Use Case 11.2: My Orders status list). Mirrors .status-completed per spec. */
+.status-delivered {
+  background: #6F42C1; /* same family as completed */
+  color: #fff;
+}
+
+.status-cancelled {
+  background: #DC3545;
+  color: #fff;
+}
+
+.status-active {
+  background: #28A745;
+  color: #fff;
+}
+
+.status-inactive {
+  background: #6C757D;
+  color: #fff;
+}
+
+/* ============================================================================
+   TABLE STYLING (Shared; used by My Services, Cart, Orders)
+   ============================================================================ */
+.table-wrapper {
+  width: 100%;
+  border: 1px solid #DEE2E6;
+  border-radius: 10px;
+  overflow: auto;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+}
+
+.table thead th {
+  position: sticky;
+  top: 0;
+  background: #F8F9FA;
+  color: #212529;
+  text-align: center;
+  font-weight: 700;
+  padding: 12px;
+  border-bottom: 2px solid #DEE2E6;
+  z-index: 2;
+}
+
+.table tbody td {
+  padding: 10px;
+  border-bottom: 1px solid #DEE2E6;
+  vertical-align: middle;
+}
+
+.table tbody tr:nth-child(odd) { background: #F8F9FA; }
+.table tbody tr:nth-child(even) { background: #fff; }
+
+.table tbody tr:hover {
+  background: #E7F3FF;
+  transition: background 0.2s ease;
+}
+
+/* Common thumbnail cell */
+.table-thumb {
+  width: 80px;
+  height: 60px;
+  border-radius: 8px;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Featured star (My Services table requirement) */
+.featured-indicator::before {
+  content: "★ ";
+  color: #FFD700;
+  font-weight: 900;
+}
+
+/* Sort icons */
+.sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.sortable .sort-icon {
+  margin-left: 6px;
+  font-weight: 900;
+}
+
+.sortable.active {
+  font-weight: 900;
+}
+
+.sortable.active .sort-icon {
+  color: #007BFF;
+}
+/* ============================================================================
+   PAGINATION
+   ============================================================================ */
+.pagination,
+.pg {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+  margin: 18px 0;
+  flex-wrap: wrap;
+}
+
+.pg-num,
+.pagination-btn {
+  padding: 8px 12px;
+  border: 1px solid #DEE2E6;
+  border-radius: 8px;
+  background: #fff;
+  color: #212529;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+  min-width: 40px;
+  text-align: center;
+}
+
+.pg-num:hover,
+.pagination-btn:hover {
+  background: #E7F3FF;
+  border-color: #007BFF;
+}
+
+.pg-active,
+.pagination-active {
+  background: #007BFF;
+  color: #fff;
+  border-color: #007BFF;
+}
+
+.pagination-disabled,
+.pg-disabled {
+  background: #E9ECEF;
+  color: #6C757D;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+/* ============================================================================
+   USE CASE 10: CHECKOUT PAGE + ORDER SUCCESS PAGE
+   Add this to your /css/style.css (no inline CSS).
+   ============================================================================ */
+
+.checkout-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.checkout-title {
+  margin: 10px 0 16px;
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.checkout-step {
+  background: #fff;
+  border: 1px solid #DEE2E6;
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.form-alert {
+  padding: 12px 14px;
+  border-radius: 8px;
+  margin: 12px 0 16px;
+  font-weight: 700;
+}
+
+.form-alert.error {
+  background: #F8D7DA;
+  border: 1px solid #F5C2C7;
+  color: #842029;
+}
+
+.checkout-form textarea,
+.checkout-form input,
+.checkout-form select {
+  width: 100%;
+  border: 1px solid #DEE2E6;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 14px;
+  outline: none;
+  background: #fff;
+}
+
+.checkout-form textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  font-weight: 800;
+}
+
+.req {
+  color: #DC3545;
+}
+
+.field-hint {
+  font-size: 12px;
+  color: #6C757D;
+}
+
+.field-error {
+  font-size: 13px;
+  font-weight: 800;
+  color: #DC3545;
+}
+
+.checkout-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+/* Step 1 service cards */
+.checkout-service-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.checkout-service-card {
+  border: 1px solid #DEE2E6;
+  border-radius: 10px;
+  padding: 14px;
+  background: #F8F9FA;
+}
+
+.checkout-service-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.checkout-service-title {
+  font-size: 18px;
+  font-weight: 900;
+  color: #212529;
+}
+
+.checkout-service-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 13px;
+  color: #6C757D;
+}
+
+.checkout-service-meta .price {
+  color: #212529;
+  font-weight: 900;
+}
+
+.checkout-tmpfiles {
+  margin-top: 10px;
+}
+
+/* Step 2 payment */
+.section-title {
+  margin: 14px 0 10px;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.checkout-service-preview {
+  border: 1px solid #DEE2E6;
+  border-radius: 10px;
+  padding: 12px;
+  background: #F8F9FA;
+  margin-bottom: 14px;
+}
+
+.summary-line {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 4px;
+  border-bottom: 1px solid #DEE2E6;
+  font-weight: 700;
+}
+
+.summary-line:last-child {
+  border-bottom: none;
+}
+
+.summary-line.total {
+  font-weight: 900;
+  font-size: 16px;
+}
+
+/* Step 3 two-column layout */
+.checkout-review {
+  display: grid;
+  grid-template-columns: 65% 35%;
+  gap: 18px;
+  align-items: start;
+}
+
+.checkout-left {
+  background: #fff;
+  border: 1px solid #DEE2E6;
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.checkout-right .checkout-summary {
+  background: #fff;
+  border: 1px solid #DEE2E6;
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.checkout-right .sticky {
+  position: sticky;
+  top: 18px;
+}
+
+.review-note {
+  background: #F8F9FA;
+  border: 1px solid #DEE2E6;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 10px 0 14px;
+}
+
+.review-service {
+  border: 1px solid #DEE2E6;
+  border-radius: 10px;
+  background: #F8F9FA;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.review-service summary {
+  cursor: pointer;
+  padding: 12px 14px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-weight: 900;
+}
+
+.review-body {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.review-block .review-label {
+  font-weight: 900;
+  margin-bottom: 6px;
+}
+
+.review-text {
+  color: #212529;
+  font-size: 14px;
+}
+
+.muted {
+  color: #6C757D;
+}
+
+.review-payment {
+  border: 1px solid #DEE2E6;
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: #fff;
+  margin-top: 14px;
+}
+
+.review-pay-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid #DEE2E6;
+}
+
+.review-pay-row:last-child {
+  border-bottom: none;
+}
+
+.terms-row {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid #DEE2E6;
+  background: #F8F9FA;
+  border-radius: 10px;
+}
+
+.terms-check {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-weight: 700;
+}
+
+.summary-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.summary-title {
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.summary-sub {
+  color: #6C757D;
+  font-weight: 700;
+}
+
+.summary-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.summary-service-card {
+  border: 1px solid #DEE2E6;
+  border-radius: 10px;
+  padding: 12px;
+  background: #F8F9FA;
+}
+
+.summary-service-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.summary-service-name {
+  font-weight: 900;
+}
+
+.summary-check {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #28A745;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+}
+
+.summary-freelancer {
+  display: inline-block;
+  margin-top: 6px;
+  font-weight: 800;
+  color: #007BFF;
+  text-decoration: none;
+}
+
+.summary-freelancer:hover {
+  text-decoration: underline;
+}
+
+.summary-service-prices {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.summary-service-prices > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.summary-service-prices .bold {
+  font-weight: 900;
+}
+
+.summary-totals {
+  border-top: 1px solid #DEE2E6;
+  padding-top: 10px;
+  margin-top: 10px;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.btn-success {
+  background: #28A745;
+  border: 1px solid #28A745;
+  color: #fff;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.btn-success:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.summary-foot {
+  margin-top: 10px;
+  font-size: 12px;
+}
+
+/* Order success page */
+.order-success-wrap {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.order-success-head {
+  background: #fff;
+  border: 1px solid #DEE2E6;
+  border-radius: 10px;
+  padding: 18px;
+  margin-bottom: 14px;
+}
+
+.order-success-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 14px;
+}
+
+.order-card {
+  background: #fff;
+  border: 1px solid #DEE2E6;
+  border-radius: 10px;
+  padding: 14px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.order-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+}
+
+.order-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.order-id {
+  font-weight: 900;
+  color: #007BFF;
+}
+
+.order-title {
+  font-weight: 900;
+  margin-bottom: 8px;
+}
+
+.order-line {
+  color: #212529;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.order-card-actions {
+  margin-top: 12px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.order-success-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 18px 0 10px;
+}
+
+/* Basic pending badge if you don’t already have one */
+.status-badge {
+  font-weight: 900;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.status-pending {
+  background: #FFF3CD;
+  border: 1px solid #FFECB5;
+  color: #664D03;
+}
+
+/* Responsive */
+@media (max-width: 980px) {
+  .checkout-review {
+    grid-template-columns: 1fr;
+  }
+  .checkout-right .sticky {
+    position: static;
+  }
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+/* ============================================================================
+   ORDER TIMELINE STYLING (Order Details)
+   Source: CSS Styling Requirements document (Order Timeline Styling).
+   Related: Use Case 11 (Order details page).
+   ============================================================================ */
+.order-timeline {
+  padding: 20px;
+  background-color: #F8F9FA;
+  border-radius: 10px;
+  margin: 30px 0;
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: 50px;
+  margin-bottom: 30px;
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-item:last-child .timeline-connector {
+  display: none;
+}
+
+.timeline-icon {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  z-index: 2;
+  border: 2px solid;
+}
+
+.timeline-completed .timeline-icon {
+  background-color: #28A745;
+  border-color: #28A745;
+  color: #fff;
+}
+
+.timeline-pending .timeline-icon {
+  background-color: #6C757D;
+  border-color: #6C757D;
+  color: #fff;
+}
+
+.timeline-connector {
+  position: absolute;
+  left: 19px;
+  top: 40px;
+  width: 2px;
+  height: calc(100% + 30px);
+  background-color: #DEE2E6;
+  z-index: 1;
+}
+
+.timeline-completed .timeline-connector {
+  background-color: #28A745;
+}
+
+.timeline-content {
+  margin-left: 20px;
+}
+
+.timeline-title {
+  font-size: 16px;
+  font-weight: 900;
+  margin-bottom: 4px;
+}
+
+.timeline-timestamp {
+  font-size: 14px;
+  color: #6C757D;
+  margin-bottom: 6px;
+}
+
+.timeline-description {
+  font-size: 14px;
+  color: #6C757D;
+}
+/* ============================================================================
+   SERVICE CARDS (Browse/Search)
+   ============================================================================ */
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.service-card {
+  background: #fff;
+  border: 1px solid #DEE2E6;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.2s, transform 0.05s;
+}
+
+.service-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
+  transform: translateY(-1px);
+}
+
+.service-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.service-card .service-body {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.service-title {
+  font-weight: 900;
+  color: #212529;
+  text-decoration: none;
+}
+
+.service-title:hover {
+  text-decoration: underline;
+  color: #007BFF;
+}
+
+.service-meta {
+  font-size: 13px;
+  color: #6C757D;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.service-price {
+  font-weight: 900;
+  color: #212529;
+}
+
+.service-card-featured {
+  border: 3px solid #FFD700;
+}
+
+.service-card-sale .badge-sale {
+  display: inline-flex;
+}
+
+.service-card-new .badge-new {
+  display: inline-flex;
+}
+
+.service-card-top-rated .badge-top-rated {
+  display: inline-flex;
+}
+
+/* ============================================================================
+   FOOTER COMPONENT
+   ============================================================================ */
+.footer {
+  padding: 20px 24px;
+  border-top: 1px solid #2b3035;
+  background: #212529;     /* darker */
+  color: #f8f9fa;          /* lighter text */
+  font-size: 13px;
+}
+
+.footer a {
+  color: #f8f9fa;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+
+.footer .footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.footer .footer-links {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+/* ============================================================================
+   PAGE-SPECIFIC: SHOPPING CART
+   Related: Use Case 9.2, page /cart.php (clients only)
+   ============================================================================ */
+.cart-layout {
+  display: grid;
+  grid-template-columns: 65% 35%;
+  gap: 30px;
+  margin: 20px 0;
+}
+
+.cart-main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cart-sidebar {
+  position: sticky;
+  top: 20px;
+  align-self: flex-start;
+}
+
+.summary-sidebar {
+  background-color: #fff;
+  border: 1px solid #DEE2E6;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin: 10px 0;
+  font-size: 15px;
+}
+
+.summary-total {
+  font-size: 18px;
+  font-weight: 900;
+  border-top: 2px solid #DEE2E6;
+  padding-top: 15px;
+  margin-top: 15px;
+}
+
+.cart-checkout-btn {
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px 16px;
+  font-size: 16px;
+}
+
+.cart-table .table-thumb,
+.cart-thumb {
+  width: 100px;
+  height: 75px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+/* Make Service cell look like the spec: thumb + prominent title */
+.cart-table td:first-child {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cart-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.empty-cart {
+  text-align: center;
+  padding: 60px 20px;
+  background-color: #F8F9FA;
+  border-radius: 8px;
+}
+
+.empty-cart-icon {
+  font-size: 64px;
+  color: #6C757D;
+  margin-bottom: 20px;
+}
+
+.empty-cart-message {
+  font-size: 24px;
+  font-weight: 900;
+  color: #212529;
+  margin-bottom: 20px;
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+  .cart-layout {
+    grid-template-columns: 1fr;
+  }
+  .cart-sidebar {
+    position: static;
+  }
+}
+
+/* Recently viewed section uses same .service-card styles */
+
+/* ============================================================================
+   PAGE-SPECIFIC: ORDER SUCCESS PAGE
+   Source: CSS Styling Requirements document (Page-Specific Styling - Order Success Page).
+   Related: Checkout completion (post-payment).
+   ============================================================================ */
+.success-banner {
+  width: 100%;
+  background-color: #28A745;
+  color: #fff;
+  text-align: center;
+  padding: 40px 20px;
+  border-radius: 10px 10px 0 0;
+  margin-bottom: 30px;
+}
+
+.success-icon-circle {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: #fff;
+  color: #28A745;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  margin: 0 auto 15px auto;
+}
+
+.success-heading {
+  font-size: 32px;
+  font-weight: 900;
+  margin-bottom: 10px;
+}
+
+.success-subtext {
+  font-size: 16px;
+  opacity: 0.95;
+}
+
+.success-card {
+  background: #fff;
+  border: 1px solid #DEE2E6;
+  border-radius: 10px;
+  padding: 18px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  margin-bottom: 14px;
+}
+
+.success-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 18px;
+}
+/* ============================================================================
+   ORDERS LIST PAGE (My Orders) — Uses shared table + status classes
+   Related: Use Case 11.2 (filter dropdown + status badges).
+   ============================================================================ */
+.orders-filter {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 10px 0 16px;
+}
+
+.orders-filter .form-select {
+  width: min(260px, 100%);
+}
+
+/* ============================================================================
+   ORDER DETAILS ACTION STRIPS
+   ============================================================================ */
+.order-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+
+.order-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  margin: 12px 0 18px;
+}
+
+.order-summary-item {
+  background: #fff;
+  border: 1px solid #DEE2E6;
+  border-radius: 10px;
+  padding: 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.order-summary-item .label {
+  font-size: 12px;
+  color: #6C757D;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.order-summary-item .value {
+  font-size: 16px;
+  font-weight: 900;
+  margin-top: 6px;
+}
+
+/* ============================================================================
+   REVISION REQUEST BLOCKS (Use Case 11.7)
+   ============================================================================ */
+.revision-box {
+  background: #fff;
+  border: 1px solid #DEE2E6;
+  border-radius: 10px;
+  padding: 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  margin: 12px 0;
+}
+
+.revision-limit {
+  font-size: 13px;
+  color: #6C757D;
+  font-weight: 700;
+}
+
+.revision-disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+/* ============================================================================
+   MEDIA / RESPONSIVE
+   ============================================================================ */
+@media (max-width: 1100px) {
+  .navigation {
+    width: 220px;
+    min-width: 220px;
+  }
+
+  .main-content {
+    width: auto;
+    flex: 1;
+  }
+
+  .table {
+    min-width: 640px;
+  }
+}
+
+@media (max-width: 880px) {
+  .header {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 14px 16px;
+  }
+
+  .header .search {
+    order: 3;
+    width: 100%;
+  }
+
+  .app-body {
+    flex-direction: column;
+  }
+
+  .navigation {
+    width: 100%;
+    min-width: 0;
+    border-right: none;
+    border-bottom: 1px solid #DEE2E6;
+  }
+
+  .main-content {
+    width: 100%;
+  }
+
+  .cart-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .cart-sidebar {
+    position: relative;
+    top: auto;
+  }
+}
+
+@media (max-width: 520px) {
+  .profile-card .role {
+    display: none;
+  }
+
+  .table {
+    min-width: 520px;
+  }
+}
+/* ============================================================================
+   SMALL UTILITY “INLINE” BLOCKS USED BY SOME FORMS / SECTIONS
+   ============================================================================ */
+.inline {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.inline label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.radio-line,
+.thumb-actions {
+  padding: 8px;
+  background-color: #F8F9FA;
+  font-size: 13px;
+  border-radius: 10px;
+  border: 1px solid #DEE2E6;
+}
+
+/* Login form layout fixes */
+.auth-form .form-field {
+  margin-top: 14px;
+}
+
+.auth-form label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.auth-form input[type="text"],
+.auth-form input[type="password"] {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ced4da;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.auth-form .form-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.auth-form .remember {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-weight: 500;
+}
+
+.auth-form .buttons-single {
+  margin-top: 14px;
+}
+
+.btn.full {
+  width: 100%;
+}
+
+/* Auth pages (login/register) */
+.main-center {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 24px;
+}
+
+.card-small {
+  width: 100%;
+  max-width: 400px;
+}
+
+.auth-form .form-field {
+  margin-top: 14px;
+}
+
+.auth-form label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.auth-form input[type="text"],
+.auth-form input[type="password"],
+.auth-form select,
+.auth-form textarea {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ced4da;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.auth-form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.auth-form .form-row,
+.auth-form .buttons-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.auth-form .remember {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-weight: 500;
+}
+
+.input-error {
+  border-color: #dc3545;
+}
+/* Reference links inside tables (e.g., service number) */
+.table-ref-link {
+  font-weight: 800;
+  color: #007BFF;
+  text-decoration: underline;
+}
+
+.table-ref-link:hover {
+  text-decoration: none;
+  opacity: 0.9;
+}
+
+/* =========================
+   BROWSE SERVICES (Strict Spec)
+   ========================= */
+
+.service-grid {
+  display: grid;
+  gap: 25px;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+/* Card container */
+.service-card {
+  background: #FFFFFF;
+  border: 1px solid #DEE2E6;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  overflow: hidden;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: all 0.3s ease;
+}
+
+/* Entire card clickable (best practice: wrap card with a link class) */
+.service-card-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  height: 100%;
+}
+
+/* Image */
+.service-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px 8px 0 0;
+  display: block;
+}
+
+/* Card body padding */
+.service-card .service-body {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Title */
+.service-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #212529;
+  margin: 0 0 10px 0;
+  text-decoration: none;
+}
+
+.service-title:hover {
+  text-decoration: underline;
+}
+
+/* Freelancer row */
+.service-freelancer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: #6C757D;
+}
+
+.service-freelancer .avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Category */
+.service-category {
+  font-size: 13px;
+  color: #6C757D;
+  margin-bottom: 10px;
+}
+
+/* Price */
+.service-price {
+  font-size: 20px;
+  font-weight: 700;
+  color: #28A745;
+}
+
+/* Featured badge */
+.service-card {
+  position: relative;
+}
+
+.featured-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #FFD700;
+  color: #FFFFFF;
+  padding: 5px 10px;
+  border-radius: 0 8px 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Hover effect */
+.service-card:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  border-color: #007BFF;
+  transform: translateY(-2px);
+}
+.browse-page .form-container {
+  width: min(980px, 100%);
+  margin: 0 auto;
+}
+
+.browse-page .filters-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 18px;
+  align-items: end;
+}
+
+/* Make the search input span full width (feels more natural) */
+.browse-page .filters-form .form-group:first-child {
+  grid-column: 1 / -1;
+}
+
+/* Actions row spans full width */
+.browse-page .filters-form .form-actions {
+  grid-column: 1 / -1;
+}
+
+/* Responsive: stack filters on smaller screens */
+@media (max-width: 900px) {
+  .browse-page .filters-form {
+    grid-template-columns: 1fr;
+  }
+}
+/* Browse page: center the content and add spacing between sections */
+.browse-page .browse-container {
+  width: min(1100px, 100%);
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.browse-page .services-divider {
+  height: 50px;
+}
+/* Browse page: main white card container */
+.browse-page .browse-card{
+  width: min(1100px, 100%);
+  margin: 16px auto;
+  background: #FFFFFF;
+  border: 1px solid #DEE2E6;
+  border-radius: 12px;
+  padding: 22px 22px 28px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+/* Make inner blocks use full width of the card */
+.browse-page .form-container,
+.browse-page .card,
+.browse-page .services-section{
+  width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.browse-page .services-divider{
+  height: 50px;
+}
+
+@media (max-width: 700px){
+  .browse-page .browse-card{
+    padding: 16px;
+  }
+}
+/* Placeholders: light gray + fade out on focus (auth forms) */
+.auth-form input::placeholder,
+.auth-form textarea::placeholder {
+  color: #ADB5BD;
+  opacity: 1;
+  transition: opacity 0.15s ease;
+}
+
+.auth-form input:focus::placeholder,
+.auth-form textarea:focus::placeholder {
+  opacity: 0;
+}
+/* Form validation messages (server-side errors) */
+.error{
+  color: #DC3545;
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.alert.error-box{
+  border: 1px solid #DC3545;
+  background: #F8D7DA;
+  color: #842029;
+}
+
+.input-error{
+  border-color: #DC3545 !important;
+  outline: none;
+}
+
+.input-error:focus{
+  box-shadow: 0 0 0 3px rgba(220,53,69,0.15);
+}
+/* ===========================
+   Alerts (success + error)
+   =========================== */
+.alert{
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #DEE2E6;
+  background: #FFFFFF;
+  color: #212529;
+  font-size: 14px;
+  line-height: 1.45;
+  margin: 12px 0;
+}
+
+/* Success (your register.php uses: class="alert success") */
+.alert.success{
+  border-color: #28A745;
+  background: #D4EDDA;
+  color: #0F5132;
+}
+
+/* Error (your login.php uses: class="alert error-box") */
+.alert.error-box{
+  border-color: #DC3545;
+  background: #F8D7DA;
+  color: #842029;
+}
+
+/* Optional: slightly stronger emphasis line on the left */
+.alert.success,
+.alert.error-box{
+  border-left-width: 6px;
+}
+
+/* ===========================
+   Field-level errors
+   =========================== */
+.auth-form .error{
+  margin-top: 6px;
+  color: #DC3545;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Inputs that you already mark with class="input-error" */
+.auth-form .input-error{
+  border-color: #DC3545 !important;
+}
+
+.auth-form .input-error:focus{
+  box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.15);
+}
+
+/* Optional: HTML5 invalid required fields (browser validation visual cue) */
+.auth-form input:required:invalid,
+.auth-form select:required:invalid,
+.auth-form textarea:required:invalid{
+  border-color: #DC3545;
+}
+
+/* ===========================
+   Use Case 3: Profile Page
+   =========================== */
+
+/* Main two-column layout (Left 30%, Right 70%) */
+.profile-grid{
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.profile-left{
+  width: 30%;
+  position: sticky;
+  top: 18px;            /* keep visible while scrolling */
+  align-self: flex-start;
+}
+
+.profile-right{
+  width: 70%;
+  min-width: 0;         /* prevents overflow from long inputs */
+}
+
+/* Responsive fallback (stack columns on smaller screens) */
+@media (max-width: 992px){
+  .profile-grid{
+    flex-direction: column;
+  }
+  .profile-left,
+  .profile-right{
+    width: 100%;
+    position: static;
+  }
+}
+
+/* Cards spacing */
+.profile-card{
+  padding: 18px;
+}
+
+.stats-card{
+  padding: 18px;
+  margin-top: 16px;     /* below profile card */
+}
+
+/* Profile photo: 150x150, circular, centered */
+.profile-photo-wrap{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.profile-photo-lg{
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  border: 1px solid #DEE2E6;
+  background: #fff;
+}
+
+/* Upload/Change option (if you add a link/button under photo) */
+.profile-photo-action{
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.profile-photo-action a,
+.profile-photo-action button{
+  border: 1px solid #DEE2E6;
+  background: #fff;
+  padding: 8px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* User info */
+.profile-info{
+  text-align: center;
+}
+
+.profile-name{
+  margin: 8px 0 10px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+/* Role badge (exact requirement) */
+.role-badge{
+  display: inline-block;
+  color: #fff;
+  border-radius: 15px;
+  padding: 5px 15px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+/* Required colors */
+.badge-client{
+  background: #007BFF;
+}
+
+.badge-freelancer{
+  background: #28A745;
+}
+
+.profile-email{
+  margin: 0;
+  font-size: 14px;
+  color: #212529;
+  word-break: break-word;
+}
+
+.profile-since{
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: #6C757D;
+}
+
+/* Statistics card: 2x2 grid, gap 15px */
+.stats-title{
+  margin: 0 0 14px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.stats-grid{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+/* Each stat cell */
+.stat-box{
+  border: 1px solid #DEE2E6;
+  background: #fff;
+  border-radius: 12px;
+  padding: 14px 12px;
+  min-height: 105px;          /* equal height feeling */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Large numbers */
+.stat-number{
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+
+/* Small labels */
+.stat-label{
+  font-size: 14px;
+  color: #6C757D;
+  font-weight: 600;
+}
+
+/* Accents */
+.stat-active{
+  border-left: 6px solid #28A745;
+}
+
+.stat-featured{
+  border-left: 6px solid #FFD700;
+}
+
+/* Featured limit reached (gold/yellow emphasis) */
+.stat-featured.limit-reached{
+  background: #fff8cc;          /* soft gold */
+  border-color: #FFD700;
+}
+
+/* Right form card */
+.profile-form-card{
+  padding: 20px;
+}
+
+/* Make the form readable and consistent */
+.profile-form-card h1{
+  margin: 0 0 14px;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.profile-form-card .section-title{
+  margin: 18px 0 10px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #212529;
+}
+
+/* Inputs/textareas/selects full width */
+.profile-form-card input[type="text"],
+.profile-form-card input[type="password"],
+.profile-form-card input[type="file"],
+.profile-form-card select,
+.profile-form-card textarea{
+  width: 100%;
+}
+
+/* Button full-width block */
+.buttons-single .btn.full{
+  width: 100%;
+}
+
+/* ===========================
+   Profile page – form fields
+   =========================== */
+
+.profile-form-card form{
+  width: 100%;
+}
+
+/* If your global form styles rely on .auth-form, this mirrors them for profile */
+.profile-form-card label{
+  display: block;
+  margin: 12px 0 6px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-dark);
+}
+
+/* Match your standard inputs */
+.profile-form-card input[type="text"],
+.profile-form-card input[type="password"],
+.profile-form-card select,
+.profile-form-card textarea{
+  width: 100%;
+  display: block;
+  padding: 12px 14px;
+  border: 1px solid var(--border-gray);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--text-dark);
+  font-size: 14px;
+  outline: none;
+}
+
+/* Keep textarea normal */
+.profile-form-card textarea{
+  resize: vertical;
+}
+
+/* File input: don’t “overstyle”, just align spacing/border */
+.profile-form-card input[type="file"]{
+  width: 100%;
+  display: block;
+  padding: 10px 12px;
+  border: 1px solid var(--border-gray);
+  border-radius: 10px;
+  background: #fff;
+  font-size: 14px;
+}
+
+/* Your page uses <div class="error"> under fields */
+.profile-form-card .error{
+  margin-top: 6px;
+  color: var(--danger-red);
+  font-size: 13px;
+  font-weight: 600;
+}
+/* ===========================
+   Layout safety: prevent header squeeze
+   =========================== */
+
+.app-shell{
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Make sure header never shrinks */
+.app-shell > header,
+.site-header{
+  flex: 0 0 auto;
+}
+
+/* Body takes remaining height */
+.app-body{
+  flex: 1 1 auto;
+  display: flex;
+  min-height: 0;
+}
+
+/* Main content should be allowed to grow without pushing header */
+.main-content{
+  min-width: 0;
+}
+/* ===========================
+   Profile form: keep normal inputs + light gray border
+   (Put this near the END of style.css)
+   =========================== */
+
+.profile-form-card input[type="text"],
+.profile-form-card input[type="password"],
+.profile-form-card select,
+.profile-form-card textarea,
+.profile-form-card input[type="file"]{
+  border: 1px solid #DEE2E6 !important; /* light gray like usual */
+  background: #fff;
+}
+
+/* Optional: keep focus consistent (no heavy styling) */
+.profile-form-card input[type="text"]:focus,
+.profile-form-card input[type="password"]:focus,
+.profile-form-card select:focus,
+.profile-form-card textarea:focus{
+  border-color: #DEE2E6 !important;
+  box-shadow: none !important;
+  outline: none;
+}
+.main-content{
+  min-width: 0;
+  overflow-x: hidden;  /* stops the tiny sideways scroll */
+}
+
+/* If profile layout is grid, this is critical */
+.profile-right{
+  min-width: 0;
+}
+
+/* Safety: forms/inputs should never force wider-than-container */
+.profile-form-card,
+.profile-form-card form{
+  min-width: 0;
+}
+
+.profile-form-card input,
+.profile-form-card select,
+.profile-form-card textarea{
+  max-width: 100%;
+}
+/* ===========================
+   FIX: Separate header profile-card from profile page card
+   Put this at the END of style.css
+   =========================== */
+
+/* 1) Header mini profile card: keep it controlled */
+.header .profile-card{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 1px solid #DEE2E6;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  text-decoration: none;
+  color: #212529;
+  max-width: 280px;            /* stops it from becoming huge */
+}
+
+.header .profile-card .name{
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.header .profile-card .role{
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 2) Profile page LEFT card: force it back to a normal card block */
+.profile-left .profile-card{
+  display: block;              /* cancel header flex behavior */
+  padding: 18px !important;    /* keep your profile card spacing */
+  border-radius: 12px;
+  max-width: 100%;
+}
+
+.profile-left .profile-card img{
+  display: block;
+  margin: 0 auto;
+}
+
+/* ===========================
+   FINAL FIX: Header vs Profile page conflicts
+   Put at the VERY END of style.css
+   =========================== */
+
+/* ---------- 1) HEADER profile card: keep it SMALL and controlled ---------- */
+.header .profile-card{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid #DEE2E6;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  text-decoration: none;
+  color: #212529;
+  max-width: 280px;
+}
+
+.header .profile-card img{
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: 0 0 auto;
+}
+
+.header .profile-card .name,
+.header .profile-card .role{
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Keep your role colors INSIDE header only */
+.header .profile-card.client{
+  background: #E7F3FF;
+  border-color: rgba(0, 123, 255, 0.35);
+}
+
+.header .profile-card.freelancer{
+  background: #D4EDDA;
+  border-color: rgba(40, 167, 69, 0.35);
+}
+
+/* ---------- 2) PROFILE PAGE left card: force it back to a normal CARD ---------- */
+.profile-left .profile-card{
+  display: block !important;         /* cancel header flex */
+  padding: 18px !important;
+  border-radius: 12px !important;
+  max-width: 100% !important;
+  background: #fff;
+  border: 1px solid #DEE2E6;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.profile-left .profile-card img{
+  width: 150px !important;
+  height: 150px !important;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto 12px;
+}
+
+/* IMPORTANT: remove header role-pill background from the big profile card */
+.profile-left .profile-card.client,
+.profile-left .profile-card.freelancer{
+  background: #fff !important;
+  border-color: #DEE2E6 !important;
+}
+
+/* ---------- 3) PROFILE form fields: remove broken vars, keep normal borders ---------- */
+.profile-form-card label{
+  display: block;
+  margin: 12px 0 6px;
+  font-weight: 600;
+  font-size: 14px;
+  color: #212529;
+}
+
+.profile-form-card input[type="text"],
+.profile-form-card input[type="password"],
+.profile-form-card select,
+.profile-form-card textarea,
+.profile-form-card input[type="file"]{
+  width: 100%;
+  display: block;
+  padding: 12px 14px;
+  border: 1px solid #DEE2E6 !important;
+  border-radius: 10px;
+  background: #fff;
+  color: #212529;
+  font-size: 14px;
+  outline: none;
+  max-width: 100%;
+}
+
+.profile-form-card textarea{
+  resize: vertical;
+}
+
+/* Your <div class="error"> under fields */
+.profile-form-card .error{
+  margin-top: 6px;
+  color: #DC3545;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ---------- 4) Safety: prevent any overflow that can “push” header ---------- */
+.main-content,
+.profile-right,
+.profile-form-card,
+.profile-form-card form{
+  min-width: 0;
+}
+
+
+/* ============================================================================
+   USE CASE 7: SERVICE DETAIL PAGE (Strict Spec)
+   ============================================================================ */
+
+/* Outer container: keep content centered within the main area */
+.service-detail-page{
+  width: min(1100px, 100%);
+  margin: 0 auto;
+}
+
+/* Two-column layout: 65% / 35% */
+.service-detail-layout{
+  display: grid;
+  grid-template-columns: 65% 35%;
+  gap: 24px;
+  align-items: start;
+}
+
+/* Responsive: stack columns on smaller screens */
+@media (max-width: 900px){
+  .service-detail-layout{
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------------------------
+   Image gallery (left column)
+   --------------------------- */
+.image-gallery .main-image{
+  width: 100%;
+}
+
+/* Show only the targeted image; default shows when no fragment is targeted */
+.main-image .gallery-image{
+  display: none;
+  width: 100%;
+  max-height: 500px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.main-image .gallery-default{
+  display: block;
+}
+
+.main-image .gallery-image:target{
+  display: block;
+}
+
+
+.main-image .gallery-image:target ~ .gallery-default{
+  display: none;
+}
+
+/* Thumbnails row */
+.thumbnails{
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.thumbnail{
+  display: inline-flex;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.thumbnail img{
+  width: 100px;
+  height: 75px;
+  object-fit: cover;
+  display: block;
+}
+
+.thumbnail:hover,
+.thumbnail:focus-visible{
+  border-color: #007BFF;
+}
+
+.thumbnail.active{
+  border-color: #007BFF;
+}
+
+/* Default active thumb (no fragment) */
+.thumbnails .thumbnail:first-child{
+  border-color: #007BFF;
+}
+
+/* Auto-active thumb when a gallery image is targeted (modern browsers) */
+.service-detail-page:has(#img1:target) .thumbnails a[href$="#img1"],
+.service-detail-page:has(#img2:target) .thumbnails a[href$="#img2"],
+.service-detail-page:has(#img3:target) .thumbnails a[href$="#img3"]{
+  border-color: #007BFF;
+}
+
+/* If img2 or img3 is targeted, remove the default first-thumb border */
+.service-detail-page:has(#img2:target) .thumbnails .thumbnail:first-child,
+.service-detail-page:has(#img3:target) .thumbnails .thumbnail:first-child{
+  border-color: transparent;
+}
+
+/* ---------------------------
+   Service information
+   --------------------------- */
+.service-detail-page .service-title{
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 0 15px;
+  color: #212529;
+}
+
+/* Breadcrumb: "Category > Subcategory" */
+.category-breadcrumb{
+  font-size: 14px;
+  color: #6C757D;
+  margin-bottom: 20px;
+}
+
+/* Freelancer info card */
+.user-card{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #F8F9FA;
+  padding: 15px;
+  border-radius: 8px;
+  margin: 20px 0;
+}
+
+.user-avatar img{
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.user-meta{
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.user-name a{
+  font-weight: 700;
+  color: #212529;
+  text-decoration: none;
+}
+
+.user-name a:hover{
+  text-decoration: underline;
+}
+
+.user-sub{
+  font-size: 12px;
+  color: #6C757D;
+}
+
+/* Description block */
+.service-description h2{
+  font-size: 16px;
+  margin: 0 0 10px;
+  color: #212529;
+}
+
+.service-description-text{
+  font-size: 16px;
+  line-height: 1.6;
+  color: #212529;
+  max-width: 100%;
+}
+
+/* ---------------------------
+   Booking card (right column)
+   --------------------------- */
+.booking-card{
+  position: sticky;
+  top: 20px;
+  background: #FFFFFF;
+  border: 1px solid #DEE2E6;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  border-radius: 8px;
+  padding: 20px;
+}
+
+/* Price display */
+.price-display{
+  margin-bottom: 15px;
+}
+
+.price-label{
+  font-size: 13px;
+  color: #6C757D;
+  margin-bottom: 4px;
+}
+
+.price-amount{
+  font-size: 32px;
+  font-weight: 800;
+  color: #28A745;
+}
+
+/* Info items */
+.info-items{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 10px 0 6px;
+  font-size: 14px;
+}
+
+.info-item{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-top: 1px solid #DEE2E6;
+}
+
+.info-item:first-child{
+  border-top: none;
+}
+
+/* Buttons: full width and spacing */
+.booking-card .btn,
+.booking-card button.btn{
+  width: 100%;
+  margin: 10px 0;
+}
+
+.booking-actions{
+  display: flex;
+  flex-direction: column;
+}
+
+.booking-actions form{
+  margin: 0;
+}
+
+/* Outline button used in service-detail.php */
+.btn-outline{
+  background: #FFFFFF;
+  border-color: #007BFF;
+  color: #007BFF;
+}
+
+.btn-outline:hover{
+  background: #F8F9FA;
+}
+
+/* Recently viewed section on the same page */
+.recently-viewed-title{
+  font-size: 22px;
+  font-weight: 700;
+  margin: 26px 0 14px;
+}
+
+.services-grid{
+  display: grid;
+  gap: 25px;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+/* Booking card info rows: keep label + value perfectly aligned */
+.booking-card .info-item{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Left side: icon + label text */
+.booking-card .info-item .info-label{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1;
+}
+
+/* Icon as image */
+.booking-card .info-item .info-icon{
+  width: 16px;
+  height: 16px;
+  display: block;
+  object-fit: contain;
+}
+/* Empty cart: keep UC9 styling but make it look centered and proportional */
+.empty-cart {
+  max-width: 520px;
+  margin: 40px auto 30px;
+  text-align: center;
+  padding: 60px 20px;
+  background-color: #F8F9FA;
+  border-radius: 8px;
+}
+
+/* Image icon instead of emoji */
+.empty-cart-icon-img {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  opacity: 0.7;
+  margin: 0 auto 18px;
+  display: block;
+}
+
+/* Recently viewed: prevent huge full-width cards on cart page */
+.recently-viewed-section {
+  max-width: 1100px;
+  margin: 0 auto 40px;
+}
+
+.recently-viewed-title {
+  text-align: center;
+  margin: 10px 0 18px;
+}
+
+/* Only on cart page: grid that stays compact and shows up to 4 cards nicely */
+.recently-viewed-section .services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+/* Ensure card images don’t become massive */
+.recently-viewed-section .service-img img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+/* =========================
+   Cart page: Recently Viewed
+   ========================= */
+
+/* Keep the section centered and contained */
+.recently-viewed-section {
+  max-width: 1100px;
+  margin: 0 auto 40px;
+}
+
+.recently-viewed-title {
+  text-align: center;
+  margin: 10px 0 18px;
+}
+
+/* Grid: up to 4 cards, consistent sizing */
+.recently-viewed-section .services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .recently-viewed-section .services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 650px) {
+  .recently-viewed-section .services-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* REMOVE link lines + keep normal text color inside cards */
+.recently-viewed-section a,
+.recently-viewed-section a:visited,
+.recently-viewed-section a:hover,
+.recently-viewed-section a:active {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Force “card” look on cart page (independent from browse page CSS) */
+.recently-viewed-section .service-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid #DEE2E6;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  min-height: 320px;
+}
+
+/* Image area */
+.recently-viewed-section .service-img {
+  width: 100%;
+  height: 170px;
+  background: #F8F9FA;
+  display: block;
+}
+.recently-viewed-section .service-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Body spacing */
+.recently-viewed-section .service-body {
+  padding: 14px 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+/* Title */
+.recently-viewed-section .service-title {
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #212529;
+  margin: 0;
+}
+
+/* Freelancer row */
+.recently-viewed-section .service-freelancer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.recently-viewed-section .freelancer-photo {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #E9ECEF;
+  flex: 0 0 34px;
+}
+
+.recently-viewed-section .freelancer-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.recently-viewed-section .freelancer-name {
+  font-size: 14px;
+  color: #495057;
+}
+
+/* Price pinned near bottom */
+.recently-viewed-section .service-price {
+  margin-top: auto;
+  font-size: 15px;
+  font-weight: 900;
+  color: #198754;
+}
+.btn-success:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+/* ===========================
+   Use Case 4 & 5 — UI Fixes
+   Progress bar + image upload + tables
+   =========================== */
+
+/* ---------- Progress Breadcrumb Navigation (3 steps) ---------- */
+.progress-breadcrumb{
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  width: 100%;
+  background: #F8F9FA;
+  border: 1px solid #DEE2E6;
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin: 0 0 18px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.progress-step{
+  position: relative;
+  flex: 1;
+  min-width: 180px;
+  max-width: 260px;
+  text-align: center;
+}
+
+.progress-step-link{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.progress-icon{
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.progress-label{
+  font-size: 13px;
+  line-height: 1.2;
+  margin-top: 6px;
+}
+
+.progress-step[data-state="completed"] .progress-icon{
+  background: #28A745;
+  border: 2px solid #28A745;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+.progress-step[data-state="completed"] .progress-icon::before{
+  content: "✓";
+  font-size: 22px;
+  line-height: 1;
+}
+
+.progress-step[data-state="current"] .progress-icon{
+  background: #007BFF;
+  border: 2px solid #007BFF;
+  color: #FFFFFF;
+  font-weight: 700;
+}
+.progress-step[data-state="current"] .progress-icon::before{
+  content: attr(data-step);
+  font-size: 18px;
+  line-height: 1;
+}
+
+.progress-step[data-state="pending"] .progress-icon{
+  background: #E9ECEF;
+  border: 2px solid #6C757D;
+  color: #6C757D;
+}
+.progress-step[data-state="pending"] .progress-icon::before{
+  content: "";
+}
+
+.progress-step[data-state="current"] .progress-label{
+  font-weight: 700;
+  color: #212529;
+}
+.progress-step[data-state="completed"] .progress-label{
+  font-weight: 600;
+  color: #212529;
+}
+.progress-step[data-state="pending"] .progress-label{
+  font-weight: 400;
+  color: #6C757D;
+}
+
+/* connector line (each step draws the line to the next step) */
+.progress-step::after{
+  content: "";
+  position: absolute;
+  top: 23px;            /* vertical center of icon */
+  right: -50%;
+  width: 100%;
+  height: 3px;
+  background: #DEE2E6;
+}
+.progress-step:last-child::after{
+  display: none;
+}
+.progress-step[data-connector="green"]::after{
+  background: #28A745;
+}
+.progress-step[data-connector="gray"]::after{
+  background: #DEE2E6;
+}
+
+/* completed step hover */
+.progress-step[data-state="completed"] .progress-step-link{
+  cursor: pointer;
+}
+.progress-step[data-state="completed"] .progress-step-link:hover .progress-icon{
+  background: #218838;
+  border-color: #218838;
+}
+.progress-step[data-state="pending"]{
+  cursor: not-allowed;
+}
+
+/* ---------- Image Upload Area (Create/Edit service) ---------- */
+.image-upload-area{
+  border: 2px dashed #DEE2E6;
+  border-radius: 8px;
+  padding: 30px;
+  background: #F8F9FA;
+  text-align: center;
+  margin: 12px 0 18px;
+}
+
+.image-upload-title{
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.image-upload-hint{
+  color: #6C757D;
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+.upload-btn::before{
+  content: "⭡";
+  margin-right: 8px;
+  font-weight: 700;
+}
+
+/* thumbnails grid (Create service step 2) */
+.image-grid{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.image-box{
+  position: relative;
+  background: #FFFFFF;
+  border: 1px solid #DEE2E6;
+  border-radius: 6px;
+  padding: 10px;
+  width: 182px; /* 150px thumb + padding */
+}
+
+.service-thumb{
+  width: 150px;
+  height: 112px;
+  object-fit: cover;
+  border: 1px solid #DEE2E6;
+  border-radius: 4px;
+  display: block;
+  margin: 0 auto 10px;
+}
+
+/* gold star badge for main image */
+.image-box.main-selected::before{
+  content: "★";
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: #FFD700;
+  padding: 5px;
+  border-radius: 0 0 4px 0;
+  color: #212529;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* remove button */
+.thumb-remove-btn{
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: #DC3545;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  line-height: 24px;
+  text-align: center;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 0;
+}
+.thumb-remove-btn:hover{
+  background: #C82333;
+}
+
+.radio-line{
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+}
+
+.radio-label{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.small-text{
+  font-size: 12px;
+}
+
+/* Edit service page thumbnails (your existing classes) */
+.thumb-grid{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 12px;
+}
+.thumb{
+  position: relative;
+  background: #FFFFFF;
+  border: 1px solid #DEE2E6;
+  border-radius: 6px;
+  padding: 10px;
+  width: 182px;
+}
+.thumb img{
+  width: 150px;
+  height: 112px;
+  object-fit: cover;
+  border: 1px solid #DEE2E6;
+  border-radius: 4px;
+  display: block;
+  margin: 0 auto 10px;
+}
+.thumb-badge{
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: #FFD700;
+  padding: 5px;
+  border-radius: 0 0 4px 0;
+  color: #212529;
+  font-size: 14px;
+  font-weight: 700;
+}
+.thumb-remove{
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: #DC3545;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  line-height: 24px;
+  text-align: center;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 0;
+}
+.thumb-remove:hover{
+  background: #C82333;
+}
+
+/* ---------- Subcategory dropdown ---------- */
+select optgroup{
+  font-weight: 700;
+  background: #F8F9FA;
+  padding: 8px;
+}
+select option{
+  background: #FFFFFF;
+  padding-left: 20px;
+}
+
+/* =========================
+   My Services (Use Case 5)
+   ========================= */
+
+.ms-page{
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 14px 10px 30px;
+}
+
+.ms-header{
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 6px 0 14px;
+}
+
+.ms-title{
+  margin: 0;
+  font-size: 34px;
+  line-height: 1.1;
+  font-weight: 800;
+  color: #212529;
+}
+
+.ms-sub{
+  margin-top: 6px;
+  color: #6C757D;
+  font-size: 14px;
+}
+
+.ms-actions{
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Alerts */
+.ms-alert{
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 10px 0 16px;
+  border: 1px solid #DEE2E6;
+}
+.ms-alert-success{
+  background: #D1E7DD;
+  border-color: #A3CFBB;
+  color: #0F5132;
+}
+.ms-alert-error{
+  background: #F8D7DA;
+  border-color: #F1AEB5;
+  color: #842029;
+}
+
+/* Stats */
+.ms-stats{
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 16px;
+}
+.ms-stat-card{
+  background: #FFFFFF;
+  border: 1px solid #DEE2E6;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.ms-stat-label{
+  color: #6C757D;
+  font-size: 13px;
+}
+.ms-stat-value{
+  font-size: 28px;
+  font-weight: 800;
+  color: #212529;
+  margin-top: 4px;
+}
+.ms-stat-sub{
+  color: #6C757D;
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+/* Table wrapper */
+.ms-table-wrap{
+  border: 1px solid #DEE2E6;
+  border-radius: 12px;
+  background: #FFFFFF;
+  overflow: auto;
+}
+
+/* Table */
+.ms-table{
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 980px; /* prevents cramped columns */
+}
+
+/* Sticky header */
+.ms-table thead th{
+  position: sticky;
+  top: 0;
+  background: #F8F9FA;
+  color: #212529;
+  text-align: center;
+  font-weight: 600;
+  padding: 12px;
+  border-bottom: 2px solid #DEE2E6;
+  z-index: 5;
+  white-space: nowrap;
+}
+
+/* Body */
+.ms-table tbody td{
+  padding: 12px 10px;
+  text-align: center;
+  border-bottom: 1px solid #DEE2E6;
+  vertical-align: middle;
+}
+
+/* zebra rows */
+.ms-table tbody tr:nth-child(odd){ background: #F8F9FA; }
+.ms-table tbody tr:nth-child(even){ background: #FFFFFF; }
+
+/* hover */
+.ms-table tbody tr:hover{
+  background: #E7F3FF;
+  transition: background 0.2s ease;
+}
+
+/* left cells */
+.ms-left{ text-align: left; }
+
+/* Thumbnail */
+.ms-thumb{
+  width: 100px;
+  height: 75px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid #DEE2E6;
+  background: #F8F9FA;
+  display: inline-block;
+}
+.ms-thumb-fallback{
+  width: 100px;
+  height: 75px;
+  border-radius: 8px;
+  border: 1px solid #DEE2E6;
+  background: #F8F9FA;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #6C757D;
+  font-size: 12px;
+}
+
+/* Title link */
+.ms-title-link{
+  color: #0D6EFD;
+  text-decoration: none;
+  font-weight: 700;
+}
+.ms-title-link:hover{ text-decoration: underline; }
+.ms-muted{
+  color: #6C757D;
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+/* Status badge */
+.ms-badge{
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 12px;
+  border: 1px solid #DEE2E6;
+}
+.ms-badge.is-active{
+  background: #D1E7DD;
+  border-color: #A3CFBB;
+  color: #0F5132;
+}
+.ms-badge.is-inactive{
+  background: #F8D7DA;
+  border-color: #F1AEB5;
+  color: #842029;
+}
+
+/* Featured star icon */
+.ms-featured::before{
+  content: "★ ";
+  color: #FFD700;
+}
+
+/* Sorting */
+.ms-sort{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-decoration: none;
+  color: inherit;
+}
+.ms-sort-icon{
+  color: #6C757D;
+  font-weight: 800;
+}
+.ms-sort.is-active{ font-weight: 800; }
+.ms-sort-icon.is-active{ color: #0D6EFD; }
+
+/* Actions column (stack buttons like your screenshot) */
+.ms-actions-col{
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-end;
+  justify-content: center;
+}
+.ms-inline{ margin: 0; }
+
+/* Empty row */
+.ms-empty{
+  text-align: center;
+  padding: 18px;
+  color: #6C757D;
+}
+
+/* Responsive */
+@media (max-width: 1100px){
+  .ms-stats{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px){
+  .ms-stats{ grid-template-columns: 1fr; }
+  .ms-header{ flex-direction: column; align-items: flex-start; }
+}
+/* ---------- White Card container for ALL components ---------- */
+.ms-card{
+  background: #FFFFFF;
+  border: 1px solid #DEE2E6;
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+}
+
+/* Put stats + table inside same card nicely */
+.ms-card .ms-stats{
+  margin-top: 8px;
+}
+
+/* ---------- Buttons (Create + Edit) ---------- */
+.ms-actions .btn,
+.ms-actions-col .btn{
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* Create Service button */
+.ms-actions .btn.primary{
+  background: #0D6EFD;
+  color: #FFFFFF;
+  border-color: #0D6EFD;
+}
+.ms-actions .btn.primary:hover{
+  background: #0B5ED7;
+  border-color: #0B5ED7;
+}
+
+/* Edit button */
+.ms-actions-col .btn.small{
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+/* Make Edit look like primary-outline */
+.ms-actions-col a.btn.small{
+  background: #FFFFFF;
+  color: #0D6EFD;
+  border: 1px solid #0D6EFD;
+}
+.ms-actions-col a.btn.small:hover{
+  background: #E7F1FF;
+}
+
+/* Activate / Deactivate buttons */
+.ms-actions-col .btn.success{
+  background: #198754;
+  border-color: #198754;
+  color: #FFFFFF;
+}
+.ms-actions-col .btn.success:hover{
+  background: #157347;
+  border-color: #157347;
+}
+
+.ms-actions-col .btn.danger{
+  background: #DC3545;
+  border-color: #DC3545;
+  color: #FFFFFF;
+}
+.ms-actions-col .btn.danger:hover{
+  background: #BB2D3B;
+  border-color: #BB2D3B;
+}
+
+/* Outline buttons (Feature / Unfeature) */
+.ms-actions-col .btn.outline{
+  background: #F8F9FA;
+  border: 1px solid #DEE2E6;
+  color: #212529;
+}
+.ms-actions-col .btn.outline:hover{
+  background: #E9ECEF;
+}
+
+/* ---------- Stronger status colors ---------- */
+.ms-badge{
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 12px;
+  border: 1px solid transparent;
+}
+
+.ms-badge.is-active{
+  background: #D1E7DD;
+  border-color: #A3CFBB;
+  color: #0F5132;
+}
+
+.ms-badge.is-inactive{
+  background: #F8D7DA;
+  border-color: #F1AEB5;
+  color: #842029;
+}
+/* ---------- Edit Service page polish ---------- */
+.es-form label{
+  font-weight: 700;
+  color: #212529;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.es-input,
+.es-select,
+.es-textarea{
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #DEE2E6;
+  border-radius: 10px;
+  background: #FFFFFF;
+  color: #212529;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.es-textarea{
+  resize: vertical;
+  min-height: 140px;
+}
+
+.es-input:focus,
+.es-select:focus,
+.es-textarea:focus{
+  border-color: #0D6EFD;
+  box-shadow: 0 0 0 4px rgba(13,110,253,0.15);
+}
+
+.es-input::placeholder,
+.es-textarea::placeholder{
+  color: #6C757D;
+}
+
+/* make selects look consistent */
+.es-select{
+  cursor: pointer;
+}
+
+/* ---------- File input (nice button) ---------- */
+.es-file{
+  width: 100%;
+  padding: 10px 10px;
+  border: 1px solid #DEE2E6;
+  border-radius: 10px;
+  background: #F8F9FA;
+  color: #212529;
+}
+
+.es-file:focus{
+  outline: none;
+  border-color: #0D6EFD;
+  box-shadow: 0 0 0 4px rgba(13,110,253,0.15);
+}
+
+/* Chrome/Edge file button */
+.es-file::file-selector-button{
+  border: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  margin-right: 10px;
+  background: #0D6EFD;
+  color: #FFFFFF;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.es-file::file-selector-button:hover{
+  background: #0B5ED7;
+}
+
+/* ---------- Status pills ---------- */
+.es-pill{
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-weight: 900;
+  font-size: 13px;
+  border: 1px solid transparent;
+}
+
+.es-pill-active{
+  background: #D1E7DD;
+  color: #0F5132;
+  border-color: #BADBCC;
+}
+
+.es-pill-inactive{
+  background: #F8D7DA;
+  color: #842029;
+  border-color: #F5C2C7;
+}
+
+/* radios/checkbox layout */
+.es-inline{
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.es-radio{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+}
+
+.es-check{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  margin-top: 6px;
+}
+
+.es-note{
+  margin-top: 6px;
+  color: #6C757D;
+  font-size: 13px;
+}
+
+/* ---------- Buttons polish (without changing your global btn system) ---------- */
+.es-btn{
+  padding: 11px 16px;
+  border-radius: 12px;
+  font-weight: 900;
+}
+
+.es-btn-outline{
+  padding: 11px 16px;
+  border-radius: 12px;
+  font-weight: 900;
+}
+
+/* ---------- Keep everything inside a white card feel ---------- */
+.es-card{
+  margin-top: 12px;
+}
+
+.es-header{
+  margin-bottom: 12px;
+}
+
+.es-title{
+  margin: 0;
+  font-size: 28px;
+  font-weight: 900;
+  color: #212529;
+}
+
+/* thumb grid */
+.es-thumb-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.es-thumb{
+  background: #FFFFFF;
+  border: 1px solid #DEE2E6;
+  border-radius: 14px;
+  padding: 12px;
+}
+
+.es-thumb-img{
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid #DEE2E6;
+  background: #F8F9FA;
+  display: block;
+}
+
+.es-thumb-placeholder{
+  height: 150px;
+  border-radius: 12px;
+  border: 1px dashed #CED4DA;
+  background: #F8F9FA;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6C757D;
+  font-weight: 800;
+}
+
+.es-thumb-meta{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.es-main-choice{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 900;
+  color: #212529;
+}
+
+.es-main-badge{
+  font-weight: 900;
+}
+
+.es-help{
+  margin-top: 12px;
+  color: #6C757D;
+  font-size: 13px;
+}
+
+.es-buttons{
+  margin-top: 14px;
+}
+/* =========================
+   UC4 - Create Service (3-step)
+   ========================= */
+
+/* Progress bar wrapper */
+.uc4-progress{
+  width:100%;
+  background:#FFFFFF;
+  border:1px solid #DEE2E6;
+  border-radius:10px;
+  padding:14px 16px;
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:10px;
+  margin:14px 0 18px;
+
+}
+
+/* Step container */
+.uc4-step{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  position:relative;
+  text-align:center;
+  min-width:0;
+}
+
+/* Connector line */
+.uc4-step:not(:last-child)::after{
+  content:"";
+  position:absolute;
+  top:22px;
+  right:-50%;
+  width:100%;
+  height:3px;
+  background:#DEE2E6;
+  z-index: 0;
+}
+
+/* Connector colors by previous step state */
+.uc4-step[data-connector="green"]:not(:last-child)::after{ background:#28A745; }
+.uc4-step[data-connector="gray"]:not(:last-child)::after{ background:#DEE2E6; }
+
+/* Icon circle */
+.uc4-icon{
+  width:44px;
+  height:44px;
+  border-radius:999px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:18px;
+  font-weight:800;
+  position:relative;
+  z-index: 2;
+}
+
+/* Icon content via pseudo */
+.uc4-step[data-state="completed"] .uc4-icon::before{ content:"✓"; }
+.uc4-step[data-state="current"] .uc4-icon::before{ content:attr(data-step); }
+.uc4-step[data-state="pending"] .uc4-icon::before{ content:""; }
+
+/* Completed */
+.uc4-step[data-state="completed"] .uc4-icon{
+  background:#28A745;
+  color:#FFFFFF;
+}
+.uc4-step[data-state="completed"]{ cursor:pointer; }
+.uc4-step[data-state="completed"]:hover .uc4-icon{ background:#218838; }
+
+/* Current */
+.uc4-step[data-state="current"] .uc4-icon{
+  background:#007BFF;
+  color:#FFFFFF;
+}
+.uc4-step[data-state="current"] .uc4-label{ font-weight:800; }
+
+/* Pending */
+.uc4-step[data-state="pending"] .uc4-icon{
+  background: #FFFFFF;
+  border: 2px solid #6C757D;
+  color: #6C757D;
+}
+.uc4-step[data-state="pending"]{
+  cursor:not-allowed;
+}
+.uc4-step[data-state="pending"] .uc4-label{ color:#6C757D; }
+
+/* Label */
+.uc4-label{
+  margin-top:8px;
+  font-size:13px;
+  color:#212529;
+  line-height:1.2;
+  max-width:160px;
+}
+
+/* Link style for completed steps */
+.uc4-step-link{
+  text-decoration:none;
+  color:inherit;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+/* White card container */
+.uc4-card{
+  background:#FFFFFF;
+  border:1px solid #DEE2E6;
+  border-radius:10px;
+  overflow:hidden;
+  margin:12px 0 28px;
+}
+
+.uc4-card-head{
+  padding:14px 16px;
+  border-bottom:1px solid #DEE2E6;
+  background:#FFFFFF;
+}
+
+.uc4-card-head h2{
+  margin:0;
+  font-size:18px;
+}
+
+.uc4-card-body{
+  padding:16px;
+}
+
+/* Form layout */
+.uc4-form{ margin:0; }
+.uc4-grid{
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:14px;
+}
+.uc4-span{ grid-column:1 / -1; }
+
+@media (max-width: 900px){
+  .uc4-grid{ grid-template-columns:1fr; }
+}
+
+/* Fields */
+.uc4-field label{
+  display:block;
+  font-weight:700;
+  margin-bottom:6px;
+}
+.uc4-field input,
+.uc4-field select,
+.uc4-field textarea{
+  width:100%;
+  border:1px solid #DEE2E6;
+  border-radius:8px;
+  padding:10px 12px;
+  background:#FFFFFF;
+}
+.uc4-field textarea{ resize:vertical; }
+
+/* Actions row */
+.uc4-actions{
+  margin-top:16px;
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+/* Upload area */
+.uc4-upload{
+  border:1px dashed #DEE2E6;
+  border-radius:10px;
+  padding:14px;
+  background:#F8F9FA;
+}
+.uc4-upload-title{
+  font-weight:800;
+  margin-bottom:6px;
+}
+.uc4-upload-hint{
+  color:#6C757D;
+  font-size:13px;
+  margin-bottom:12px;
+}
+
+/* Images grid */
+.uc4-img-grid{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  gap:12px;
+}
+@media (max-width: 900px){
+  .uc4-img-grid{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px){
+  .uc4-img-grid{ grid-template-columns:1fr; }
+}
+
+.uc4-img-box{
+  position:relative;
+  border:1px solid #DEE2E6;
+  border-radius:10px;
+  background:#FFFFFF;
+  overflow:hidden;
+  padding:10px;
+}
+
+.uc4-img-box.is-main{
+  border-color:#007BFF;
+  box-shadow:0 2px 10px rgba(0,0,0,0.10);
+}
+
+.uc4-thumb{
+  width:100%;
+  height:150px;
+  object-fit:cover;
+  border-radius:8px;
+  display:block;
+}
+
+.uc4-remove{
+  position:absolute;
+  top:8px;
+  right:8px;
+  width:32px;
+  height:32px;
+  border-radius:999px;
+  border:1px solid #DEE2E6;
+  background:#FFFFFF;
+  cursor:pointer;
+  font-size:18px;
+  line-height:28px;
+}
+
+.uc4-radio{
+  margin-top:10px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:13px;
+  color:#212529;
+}
+
+.uc4-section-title{
+  margin:18px 0 10px;
+  font-size:16px;
+}
+
+/* Review block */
+.uc4-review{
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:12px;
+}
+@media (max-width: 900px){
+  .uc4-review{ grid-template-columns:1fr; }
+}
+.uc4-review-item{
+  border:1px solid #DEE2E6;
+  border-radius:10px;
+  padding:12px;
+  background:#FFFFFF;
+}
+.uc4-review-label{
+  font-size:12px;
+  color:#6C757D;
+  margin-bottom:6px;
+  font-weight:700;
+}
+.uc4-review-value{
+  color:#212529;
+}
+
+/* Main image pill */
+.uc4-main-pill{
+  position:absolute;
+  left:10px;
+  top:10px;
+  background:#007BFF;
+  color:#FFFFFF;
+  font-size:12px;
+  padding:4px 10px;
+  border-radius:999px;
+  font-weight:800;
+}
+/* UC4 button polish (Cancel / Back / Outline) */
+.uc4-actions .btn,
+.buttons-row .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 800;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+/* Primary already exists in your project usually,
+   but this ensures it matches UC4 card look */
+.uc4-actions .btn.primary,
+.buttons-row .btn.primary {
+  background: #007BFF;
+  border-color: #007BFF;
+  color: #FFFFFF;
+}
+.uc4-actions .btn.primary:hover,
+.buttons-row .btn.primary:hover {
+  background: #0056B3;
+  border-color: #0056B3;
+}
+
+/* Cancel / Back (outline) */
+.uc4-actions .btn.outline,
+.buttons-row .btn.outline {
+  background: #FFFFFF;
+  border-color: #DEE2E6;
+  color: #212529;
+}
+.uc4-actions .btn.outline:hover,
+.buttons-row .btn.outline:hover {
+  background: #F8F9FA;
+  border-color: #ADB5BD;
+}
+
+/* Make anchor buttons behave like buttons */
+.uc4-actions a.btn,
+.buttons-row a.btn {
+  -webkit-appearance: none;
+  appearance: none;
+}
+/* UC4 actions: Cancel on left, Primary on right */
+.uc4-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* pushes ends apart */
+  gap: 10px;
+}
+
+/* If there are only two buttons, this keeps left/right clean */
+.uc4-actions .btn.outline {
+  order: 1; /* first (left) */
+}
+
+.uc4-actions .btn.primary {
+  order: 2; /* second (right) */
+}
+
+/* If actions wrap on small screens, keep reasonable stacking */
+@media (max-width: 520px) {
+  .uc4-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .uc4-actions .btn.outline,
+  .uc4-actions .btn.primary {
+    width: 100%;
+  }
+}
+/* UC4 actions: Back/Cancel (outline) on left, Primary on right */
+.uc4-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* Left group: all outline buttons/links */
+.uc4-actions .btn.outline {
+  order: 1;
+}
+
+/* Right: primary submit */
+.uc4-actions .btn.primary {
+  order: 2;
+  margin-left: auto; /* guarantees it stays far right */
+}
+
+/* Mobile stacking */
+@media (max-width: 520px) {
+  .uc4-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .uc4-actions .btn.outline,
+  .uc4-actions .btn.primary {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+/* ===========================
+   Order Success Page (UC 10.8)
+   =========================== */
+
+/* SUCCESS BANNER */
+.order-success-banner {
+  width: 100%;
+  background: #28A745;
+  color: #FFFFFF;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.order-success-banner h1 {
+  font-size: 32px;
+  margin: 16px 0 8px;
+}
+
+.order-success-banner p {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.success-total {
+  font-size: 22px;
+  font-weight: 800;
+  margin-top: 10px;
+}
+
+/* Checkmark icon */
+.success-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: #28A745;
+  font-size: 48px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+/* ORDER LIST */
+.order-success-list {
+  max-width: 800px;
+  margin: 30px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ORDER CARD */
+.order-card {
+  background: #FFFFFF;
+  border: 1px solid #DEE2E6;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  transition: box-shadow 0.2s ease;
+}
+
+.order-card:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* CARD HEADER */
+.order-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.order-id {
+  font-size: 18px;
+  font-weight: 800;
+  color: #007BFF;
+}
+
+/* STATUS BADGE */
+.status-badge {
+  font-size: 14px;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+.status-badge.pending {
+  background: #FFC107;
+  color: #212529;
+}
+
+/* CARD BODY */
+.service-title {
+  font-size: 16px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.freelancer-link {
+  font-size: 14px;
+  color: #007BFF;
+  text-decoration: none;
+}
+
+.freelancer-link:hover {
+  text-decoration: underline;
+}
+
+.order-meta {
+  margin: 12px 0;
+}
+
+.order-total {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.order-delivery {
+  font-size: 14px;
+  color: #6C757D;
+  margin-top: 4px;
+}
+
+/* ACTION BUTTONS */
+.order-success-actions {
+  margin: 30px auto 60px;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+/* Large buttons */
+.btn.large {
+  padding: 14px 24px;
+  font-size: 16px;
+}
+/* ===========================
+   Order Success Page (UC 10.8) — compact UC4-like
+   =========================== */
+
+/* Page wrapper helpers (safe even if not used everywhere) */
+.order-success-page{
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 18px 16px 40px;
+}
+
+/* Compact success banner (UC4 card vibe) */
+.order-success-banner{
+  width: 100%;
+  background: #FFFFFF;
+  border: 1px solid #DEE2E6;
+  border-radius: 10px;
+  padding: 16px 16px;
+  margin: 14px 0 18px;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.success-icon{
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: #28A745;
+  color: #FFFFFF;
+  font-size: 22px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+.order-success-banner h1{
+  font-size: 18px;
+  margin: 0 0 4px;
+  color: #212529;
+}
+
+.order-success-banner p{
+  font-size: 13px;
+  margin: 0;
+  color: #6C757D;
+}
+
+.success-total{
+  margin-left: auto;
+  font-size: 14px;
+  font-weight: 900;
+  color: #212529;
+  background: #F8F9FA;
+  border: 1px solid #DEE2E6;
+  border-radius: 999px;
+  padding: 6px 12px;
+  flex: 0 0 auto;
+}
+
+/* Orders list: compact grid like UC4 review blocks */
+.order-success-list{
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 900px){
+  .order-success-list{ grid-template-columns: 1fr; }
+}
+
+/* Order card: UC4 card rules */
+.order-card{
+  background: #FFFFFF;
+  border: 1px solid #DEE2E6;
+  border-radius: 10px;
+  padding: 14px 14px;
+  box-shadow: none;
+  transition: box-shadow 0.2s ease, transform 0.12s ease;
+}
+
+.order-card:hover{
+  box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+  transform: translateY(-1px);
+}
+
+/* Header row */
+.order-card-header{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.order-id{
+  font-size: 14px;
+  font-weight: 900;
+  color: #007BFF;
+}
+
+/* Status badges: keep your class names, make them compact */
+.status-badge{
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-weight: 800;
+  border: 1px solid #DEE2E6;
+  background: #F8F9FA;
+  color: #212529;
+  white-space: nowrap;
+}
+
+.status-badge.pending{
+  background: #FFF3CD;
+  border-color: #FFE69C;
+  color: #856404;
+}
+
+/* Body text */
+.service-title{
+  font-size: 14px;
+  font-weight: 900;
+  margin: 0 0 4px;
+  color: #212529;
+}
+
+.freelancer-link{
+  font-size: 13px;
+  color: #007BFF;
+  text-decoration: none;
+  font-weight: 800;
+}
+
+.freelancer-link:hover{
+  text-decoration: underline;
+}
+
+.order-meta{
+  margin: 10px 0 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 10px;
+}
+
+@media (max-width: 520px){
+  .order-meta{ grid-template-columns: 1fr; }
+}
+
+.order-total{
+  font-size: 13px;
+  font-weight: 900;
+  color: #212529;
+}
+
+.order-delivery{
+  font-size: 12px;
+  color: #6C757D;
+  margin: 0;
+}
+
+/* Actions: compact UC4-style row */
+.order-success-actions{
+  max-width: 1100px;
+  margin: 18px auto 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* If your project already has .btn styles, this only tightens spacing here */
+.order-success-actions .btn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 900;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+/* Keep large optional but not huge */
+.btn.large{
+  padding: 10px 16px;
+  font-size: 14px;
+}
+/* Checkout Step 3: spacing helpers (avoid inline styles) */
+.checkout-actions-top{ margin-top:14px; }
+.checkout-warn{ margin-top:14px; }
+
+/* Checkout progress: fix gray background + connector alignment */
+.checkout-progress.uc4-progress {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 0 18px !important;
+}
+
+.checkout-progress.uc4-progress {
+  display: flex;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.checkout-step.uc4-step {
+  position: relative;
+  flex: 1;
+  background: #fff;
+  border: 1px solid #DEE2E6;
+  border-radius: 12px;
+  padding: 18px 14px;
+  min-height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Make the click area fill the step box (when step is clickable) */
+.step-link.uc4-step-link {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* Icon sizing + center anchor for the connector */
+.step-icon.uc4-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  border: 2px solid #CED4DA;
+  background: #fff;
+  color: #6C757D;
+  flex: 0 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* Connector line: perfectly centered on the icon */
+.checkout-step.uc4-step:not(:first-child)::before {
+  content: "";
+  position: absolute;
+  left: -18px;              /* equals the flex gap */
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 3px;
+  background: #CED4DA;
+  border-radius: 2px;
+  z-index: 1;
+}
+
+/* Completed connector turns green */
+.checkout-step.uc4-step[data-connector="green"]::before {
+  background: #28A745;
+}
+
+/* State styles */
+.checkout-step.uc4-step[data-state="completed"] .step-icon.uc4-icon {
+  background: #28A745;
+  border-color: #28A745;
+  color: #fff;
+}
+
+.checkout-step.uc4-step[data-state="current"] .step-icon.uc4-icon {
+  background: #007BFF;
+  border-color: #007BFF;
+  color: #fff;
+}
+
+.checkout-step.uc4-step[data-state="pending"] .step-icon.uc4-icon {
+  background: #fff;
+  border-color: #CED4DA;
+  color: #6C757D;
+}
+
+/* Labels */
+.step-label.uc4-label {
+  font-weight: 700;
+  color: #212529;
+  line-height: 1.15;
+}
+
+/* Responsive: stack steps nicely */
+@media (max-width: 720px) {
+  .checkout-progress.uc4-progress {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .checkout-step.uc4-step:not(:first-child)::before {
+    display: none;
+  }
+}
+/* ===========================
+   UC11 - Order Details Page
+   Timeline + Revision Card + Alerts + File links
+   =========================== */
+
+/* Status alerts (UC11.3) */
+.uc11-alert {
+  width: 100%;
+  padding: 15px 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  border-left: 4px solid #DEE2E6;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.uc11-alert .uc11-alert-icon {
+  font-weight: 800;
+  line-height: 1;
+  margin-top: 1px;
+}
+
+.uc11-alert .uc11-alert-text {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.uc11-alert-info    { background: #D1ECF1; border-left-color: #17A2B8; color: #17A2B8; }
+.uc11-alert-success { background: #D4EDDA; border-left-color: #28A745; color: #28A745; }
+.uc11-alert-warning { background: #FFF3CD; border-left-color: #FFC107; color: #856404; }
+.uc11-alert-danger  { background: #F8D7DA; border-left-color: #DC3545; color: #DC3545; }
+
+/* Layout */
+.uc11-order-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 18px;
+}
+
+@media (max-width: 980px) {
+  .uc11-order-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Info cards spacing */
+.uc11-card {
+  background: #fff;
+  border: 1px solid #DEE2E6;
+  border-radius: 8px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+/* Header row */
+.uc11-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+/* Timeline (UC11.3) */
+.uc11-timeline {
+  margin: 30px 0;
+  padding: 20px;
+  background: #F8F9FA;
+  border-radius: 8px;
+}
+
+.uc11-timeline-item {
+  position: relative;
+  padding-left: 50px;
+  margin-bottom: 30px;
+}
+
+.uc11-timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+.uc11-timeline-icon {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+  font-weight: 800;
+  color: #fff;
+  background: #6C757D; /* default */
+}
+
+.uc11-timeline-icon.is-complete {
+  background: #28A745;
+}
+
+.uc11-timeline-connector {
+  position: absolute;
+  left: 19px;
+  top: 40px;
+  width: 2px;
+  height: calc(100% + 30px);
+  background: #DEE2E6;
+}
+
+.uc11-timeline-item:last-child .uc11-timeline-connector {
+  display: none;
+}
+
+.uc11-timeline-content {
+  margin-left: 20px;
+}
+
+.uc11-timeline-title {
+  font-weight: 800;
+  font-size: 16px;
+  margin-bottom: 3px;
+  color: #212529;
+}
+
+.uc11-timeline-time {
+  font-size: 14px;
+  color: #6C757D;
+  margin-bottom: 3px;
+}
+
+.uc11-timeline-desc {
+  font-size: 14px;
+  color: #6C757D;
+}
+
+/* Revision history card (UC11.10) */
+.uc11-revision-card {
+  background: #fff;
+  border: 1px solid #DEE2E6;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.uc11-revision-stats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(120px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 980px) {
+  .uc11-revision-stats {
+    grid-template-columns: repeat(2, minmax(140px, 1fr));
+  }
+}
+
+.uc11-stat {
+  border: 1px solid #DEE2E6;
+  border-radius: 8px;
+  padding: 12px;
+  background: #F8F9FA;
+}
+
+.uc11-stat .uc11-stat-num {
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.uc11-stat .uc11-stat-label {
+  font-size: 12px;
+  color: #6C757D;
+  margin-top: 4px;
+}
+
+.uc11-stat.is-accepted .uc11-stat-num { color: #28A745; }
+.uc11-stat.is-rejected .uc11-stat-num { color: #DC3545; }
+.uc11-stat.is-pending  .uc11-stat-num { color: #FD7E14; }
+
+/* UC11 file links */
+.uc11-file-name-link {
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+}
+
+.uc11-file-name-link:hover {
+  text-decoration: underline;
+  color: #007BFF;
+}
+
+.uc11-file-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 10px;
+  font-size: 13px;
+  color: #007BFF;
+  text-decoration: none;
+}
+
+.uc11-file-action:hover {
+  text-decoration: underline;
+}
+
+/* Buttons row */
+.uc11-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.uc11-muted {
+  color: #6C757D;
+  font-size: 14px;
+}
+
+/* Small helper table wrapper to keep sticky headers if your .data-table supports it */
+.uc11-table-wrap {
+  border: 1px solid #DEE2E6;
+  border-radius: 8px;
+  overflow: hidden;
+}
+/* UC11 My Orders header/filter */
+.uc11-myorders-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:12px;
+}
+.uc11-myorders-title{ margin:0; }
+.uc11-myorders-filter{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.uc11-myorders-filter-label{ font-size:14px; color:#6C757D; }
+.uc11-myorders-filter-select{
+  min-width: 190px;
+}
+
+/* UC11 form helpers used in cancel/complete/upload pages */
+.uc11-form-error{
+  margin-top:6px;
+  color:#DC3545;
+  font-size:14px;
+}
+.uc11-cancel-warning{
+  padding: 12px 14px;
+  border: 1px solid #DEE2E6;
+  border-radius: 8px;
+  background: #FFF3CD;
+  color: #856404;
+  margin-bottom: 12px;
+}
+.uc11-cancel-orderline{ margin: 8px 0 12px; }
+.uc11-confirm-row{ margin: 10px 0 12px; }
+.uc11-complete-text{ margin: 0 0 12px; }
+
+/* Breadcrumb line (text with " > " separators) */
+.breadcrumb-line{
+  font-size: 14px;
+  color: #6C757D;
+  margin-bottom: 20px;
+}
+
+.breadcrumb-line a{
+  color: inherit;
+  text-decoration: none;
+}
+
+.breadcrumb-line a:hover{
+  text-decoration: underline;
+}
+
+.breadcrumb-line .sep::before{
+  content: " > ";
+  margin: 0 6px; /* spacing around separator */
+  color: inherit;
+}
+/* ===========================
+   File Display (Use Case files)
+   =========================== */
+
+.file-list{ display:flex; flex-direction:column; gap:10px; }
+
+.file-item{
+  background:#fff;
+  border:1px solid #DEE2E6;
+  padding:15px;
+  border-radius:6px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+.file-item:hover{ box-shadow:0 2px 8px rgba(0,0,0,0.1); }
+
+.file-type-icon{
+  width:46px;
+  height:46px;
+  border-radius:6px;
+  display:grid;
+  place-items:center;
+  font-weight:700;
+  font-size:12px;
+  letter-spacing:0.5px;
+  flex:0 0 auto;
+  border:2px solid #6C757D;
+  background:#E9ECEF;
+  color:#6C757D;
+}
+
+/* Type icons (attribute selectors + pseudo-element label) */
+.file-type-icon::before{ content:"FILE"; }
+
+.file-type-icon[data-type="pdf"]{
+  border-color:#DC3545; background:#F8D7DA; color:#DC3545;
+}
+.file-type-icon[data-type="pdf"]::before{ content:"PDF"; }
+
+.file-type-icon[data-type="doc"],
+.file-type-icon[data-type="docx"]{
+  border-color:#007BFF; background:#D1ECF1; color:#007BFF;
+}
+.file-type-icon[data-type="doc"]::before,
+.file-type-icon[data-type="docx"]::before{ content:"DOC"; }
+
+.file-type-icon[data-type="jpg"],
+.file-type-icon[data-type="jpeg"],
+.file-type-icon[data-type="png"],
+.file-type-icon[data-type="gif"]{
+  border-color:#28A745; background:#D4EDDA; color:#28A745;
+}
+.file-type-icon[data-type="jpg"]::before,
+.file-type-icon[data-type="jpeg"]::before,
+.file-type-icon[data-type="png"]::before,
+.file-type-icon[data-type="gif"]::before{ content:"IMG"; }
+
+.file-type-icon[data-type="zip"],
+.file-type-icon[data-type="rar"]{
+  border-color:#6F42C1; background:#E2D9F3; color:#6F42C1;
+}
+.file-type-icon[data-type="zip"]::before,
+.file-type-icon[data-type="rar"]::before{ content:"ZIP"; }
+
+/* File info */
+.file-info{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  min-width:0; /* enables ellipsis */
+  flex:1;
+}
+
+.file-name{
+  font-size:16px;
+  font-weight:600;
+  color:#212529;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  max-width:100%;
+  text-decoration:none;
+}
+.file-name:hover{ text-decoration:underline; }
+
+.file-size{
+  font-size:14px;
+  color:#6C757D;
+}
+
+.file-date{
+  font-size:13px;
+  color:#ADB5BD;
+}
+
+/* Empty state */
+.file-empty{
+  text-align:center;
+  padding:20px;
+  font-size:14px;
+  color:#6C757D;
+  background:#F8F9FA;
+  border:1px dashed #DEE2E6;
+  border-radius:6px;
+}
+/* only affects values inside the stats section */
+.ms-stats .ms-stat-value{ font-size: 32px; font-weight: 800; }
+.ms-stats .ms-stat-label{ font-size: 14px; color:#6C757D; margin-top: 6px; }
+/* Accents (only when class is present) */
+.ms-stat-card.is-active{
+  border-left: 6px solid #28A745;
+}
+
+.ms-stat-card.is-featured.is-limit{
+  border-left: 6px solid #FFD700;
+}
+
+.checkout-progress::before,
+.checkout-progress::after{
+  content: none !important;
+  display: none !important;
+}
+.checkout-progress .uc4-step::before,
+.checkout-progress .uc4-step::after{
+  content: none !important;
+  display: none !important;
+}

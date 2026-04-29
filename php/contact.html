@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact Us</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+<div class="app-shell">
+  <main class="page" style="align-items:flex-start;">
+    <div class="card" style="max-width: 900px; width: 100%;">
+      <h1>Contact Us</h1>
+      <p>
+        Use the information below to reach our support team.
+      </p>
+
+      <h2>Support</h2>
+      <ul>
+        <li><strong>Email:</strong> support@example.com</li>
+        <li><strong>Hours:</strong> Sun–Thu, 9:00–17:00 (Asia/Jerusalem)</li>
+      </ul>
+
+      <h2>Message</h2>
+      <p>
+        If your project already has a contact form handler, replace the “action” below with your endpoint.
+        Otherwise, this page can stay static.
+      </p>
+
+      <form method="post" action="#">
+        <div style="display:grid; gap:12px; max-width:520px;">
+          <label>
+            Your Name
+            <input type="text" name="name" required />
+          </label>
+
+          <label>
+            Your Email
+            <input type="email" name="email" required />
+          </label>
+
+          <label>
+            Message
+            <textarea name="message" rows="5" required></textarea>
+          </label>
+
+          <button type="submit">Send</button>
+        </div>
+      </form>
+
+      <hr />
+      <p>
+        <a href="./terms.html">Terms of Service</a> ·
+        <a href="./privacy.html">Privacy Policy</a>
+      </p>
+    </div>
+  </main>
+</div>
+</body>
+</html>

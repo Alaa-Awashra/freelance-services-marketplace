@@ -1,0 +1,21 @@
+# IDE files
+.idea/
+*.iml
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Uploaded user/order files
+uploads/orders/
+uploads/order_files/
+uploads/tmp/
+uploads/tmp_checkout/
+uploads/temp_services/
+
+# Local environment files
+.env
